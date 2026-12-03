@@ -27,8 +27,7 @@
 /* balanced: a fast thumb+key roll still activates the layer instead of sending the tap key */
 &lt {
     flavor = "balanced";
-    tapping-term-ms = <200>;
-    quick-tap-ms = <175>;
+    tapping-term-ms = <200>; /* no quick-tap: Enter-then-sym within 175ms repeated Enter */
 };
 
 / {
