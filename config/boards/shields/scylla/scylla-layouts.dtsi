@@ -3,7 +3,7 @@
 / {
     scylla_layout: scylla_layout {
         compatible = "zmk,physical-layout";
-        display-name = "scylla";
+        display-name = "Scylla";
 
         transform = <&scylla_transform>;
 
