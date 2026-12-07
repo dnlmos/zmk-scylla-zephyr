@@ -1,0 +1,30 @@
+name: Draw ZMK keymaps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "config/*.keymap"
+      - "config/*.json"
+      - "keymap-drawer/keymap_drawer.config.yaml"
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - "config/*.keymap"
+      - "config/*.json"
+      - "keymap-drawer/**"
+
+jobs:
+  draw:
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
+    permissions:
+      contents: write
+    with:
+      keymap_patterns: "config/*.keymap"
+      config_path: "keymap-drawer/keymap_drawer.config.yaml"
+      # shield lives in this repo, no west modules to fetch
+      west_config_path: ""
+      # physical layout: config/scylla.json (matched by keymap name)
+      json_path: "config"
+      output_folder: "keymap-drawer"
+      parse_args: ""
