@@ -22,19 +22,19 @@ draw_config:
   inner_pad_w: 2.0
   inner_pad_h: 2.0
   # Padding between layers
-  outer_pad_w: 30.0  # Half of key_w
-  outer_pad_h: 56.0  # Equal to key_h
+  outer_pad_w: 10.0
+  outer_pad_h: 10.0
   # Line spacing for multi-line key labels (in em units)
   line_spacing: 1.2
   # Curve radius for combo dendrons
   arc_radius: 6.0
   # Append colon after layer name in header
-  append_colon_to_layer_header: true
+  append_colon_to_layer_header: false
   # Padding from edge of cap to top/bottom legends
-  small_pad: 2.0
+  small_pad: 4.0
   # Position of center ("tap") key legend relative to key center
   legend_rel_x: 0.0
-  legend_rel_y: 0.0
+  legend_rel_y: 1.0
   # Enable drawing of key sides
   draw_key_sides: false
   # Parameters for key side drawing
@@ -45,138 +45,65 @@ draw_config:
     rel_h: 12.0  # Delta height between external and internal rectangles
     rx: 4.0  # Curvature of internal key rectangle (x)
     ry: 4.0  # Curvature of internal key rectangle (y)
-  # SVG CSS styles
+  # SVG CSS styles (Tokyo Night Day palette)
   svg_style: |
-    /* Force styles through use tags */
-    svg path {
-      fill: inherit;
-    }
-    /* Font and background color specifications */
+    svg path { fill: inherit; }
+
     svg.keymap {
-      font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
-      font-size: 14px;
-      font-kerning: normal;
-      text-rendering: optimizeLegibility;
-      fill: #24292e; /* Dark gray for text */
-      background: #ffffff; /* White background */
+        --color-bg:      #c4c8da;
+        --color-key:     #e1e2e7;
+        --color-text:    #3760bf;
+        --color-ghost:   #a8aecb;
+        --color-dendron: #2e7de9;
+        --color-held:    #a8aecb;
+        --color-trans:   #848cb5;
+        --color-layer:   #9854f1;
+
+        fill: var(--color-text);
+        background-color: var(--color-bg);
+        font-family: Calibri, system-ui, sans-serif;
+        font-size: 16px;
+        font-kerning: normal;
+        text-rendering: optimizeLegibility;
     }
-    /* Default key styling */
-    rect.key {
-      fill: #f6f8fa; /* Light gray background */
-      stroke: #c9cccf; /* Light gray stroke */
-      stroke-width: 1;
-    }
-    /* Key side styling (used if draw_key_sides is true) */
-    rect.side {
-      filter: brightness(90%);
-    }
-    /* Combo box styling */
-    rect.combo, rect.combo-separate {
-      fill: #cdf; /* Light blue for combos */
-      stroke: #c9cccf;
-      stroke-width: 1;
-    }
-    /* Held keys styling */
-    rect.held, rect.combo.held {
-      fill: #fdd; /* Light red for held keys */
-    }
-    /* Ghost keys styling */
-    rect.ghost, rect.combo.ghost {
-      stroke-dasharray: 4, 4;
-      stroke-width: 2;
-      stroke: #c9cccf;
-    }
-    /* Text alignment */
+
     text {
-      text-anchor: middle;
-      dominant-baseline: middle;
+        text-anchor: middle;
+        dominant-baseline: middle;
+        letter-spacing: 0.02em;
     }
-    /* Layer label styling */
-    text.label {
-      font-weight: bold;
-      text-anchor: start;
-      stroke: white;
-      stroke-width: 4;
-      paint-order: stroke;
-      fill: #24292e;
-    }
-    /* Footer text styling */
-    text.footer {
-      text-anchor: end;
-      dominant-baseline: auto;
-      stroke: white;
-      stroke-width: 4;
-      paint-order: stroke;
-    }
-    /* Smaller text for combo and non-tap labels */
-    text.combo, text.hold, text.shifted, text.left, text.right {
-      font-size: 11px;
-    }
-    text.hold {
-      text-anchor: middle;
-      dominant-baseline: auto;
-    }
-    text.shifted {
-      text-anchor: middle;
-      dominant-baseline: hanging;
-    }
-    text.left {
-      text-anchor: start;
-    }
-    text.right {
-      text-anchor: end;
-    }
-    text.layer-activator {
-      text-decoration: underline;
-    }
-    /* Smaller text for combo hold/shifted labels */
-    text.combo.hold, text.combo.shifted, text.combo.left, text.combo.right {
-      font-size: 8px;
-    }
-    /* Transparent key symbols */
-    text.trans {
-      fill: #7b7e81; /* Muted gray */
-    }
-    /* Combo dendrons styling */
-    path.combo {
-      stroke-width: 1;
-      stroke: gray;
-      fill: none;
-    }
-    /* Tabler Icons cleanup */
-    .icon-tabler > path {
-      fill: inherit;
-      stroke: inherit;
-      stroke-width: 2;
-    }
-    .icon-tabler > path[stroke="none"][fill="none"] {
-      visibility: hidden;
-    }
-  # SVG CSS styles for dark mode
-  svg_style_dark: |
-    svg.keymap {
-      fill: #d1d6db; /* Light gray text */
-    }
-    rect.key {
-      fill: #3f4750; /* Dark gray background */
-      stroke: #60666c; /* Darker gray stroke */
-    }
-    rect.combo, rect.combo-separate {
-      fill: #1f3d7a; /* Dark blue for combos */
-      stroke: #60666c;
-    }
-    rect.held, rect.combo.held {
-      fill: #854747; /* Dark red for held keys */
-    }
+
+    text.tap     { font-weight: 500; }
+    text.hold    { font-weight: 400; font-size: 13px; }
+    text.shifted { font-weight: 400; font-size: 11px; }
+    text.combo, text.left, text.right { font-size: 10px; }
+
+    text.hold    { text-anchor: middle; dominant-baseline: auto; }
+    text.shifted { text-anchor: middle; dominant-baseline: hanging; }
+    text.left    { text-anchor: start; }
+    text.right   { text-anchor: end; }
+
+    text.layer-activator { text-decoration: underline; fill: var(--color-layer); }
+    text.combo.hold, text.combo.shifted, text.combo.left, text.combo.right { font-size: 8px; }
+    text.trans { fill: var(--color-trans); }
+
     text.label, text.footer {
-      stroke: black;
+        fill: var(--color-text);
+        stroke: var(--color-bg);
+        stroke-width: 4;
+        paint-order: stroke;
     }
-    text.trans {
-      fill: #7e8184; /* Muted gray */
-    }
-    path.combo {
-      stroke: #7f7f7f; /* Gray stroke */
-    }
+    text.label  { font-weight: bold; text-anchor: start; }
+    text.footer { text-anchor: end; dominant-baseline: auto; }
+
+    rect.key, rect.combo, rect.combo-separate { fill: var(--color-key); stroke-width: 0; }
+    rect.held, rect.combo.held                { fill: var(--color-held); }
+    rect.ghost, rect.combo.ghost              { fill: var(--color-ghost); }
+
+    path.combo { stroke: var(--color-dendron); stroke-width: 2; stroke-dasharray: 2, 3; opacity: 0.35; fill: none; }
+
+    .icon-tabler > path                             { fill: inherit; stroke: inherit; stroke-width: 2; }
+    .icon-tabler > path[stroke="none"][fill="none"] { visibility: hidden; }
   # Additional CSS styles to append to svg_style
   svg_extra_style: ""
   # Footer text (aligned right)
@@ -186,7 +113,7 @@ draw_config:
   # Enable special styling and hyperlinks for layer activator keys
   style_layer_activators: true
   # Glyph sizes for different key fields
-  glyph_tap_size: 14
+  glyph_tap_size: 15
   glyph_hold_size: 12
   glyph_shifted_size: 10
   # Mapping of glyph names to SVG definitions
@@ -373,12 +300,14 @@ parse_config:
 
     # Modifiers
     LCTRL: $$mdi:apple-keyboard-control$$
+    LEFT_CONTROL: $$mdi:apple-keyboard-control$$
     LALT: $$mdi:apple-keyboard-option$$
     LSHIFT: $$mdi:apple-keyboard-shift$$
     LSHFT: $$mdi:apple-keyboard-shift$$
     LGUI: $$mdi:apple-keyboard-command$$
     RCTRL: $$mdi:apple-keyboard-control$$
     RALT: $$mdi:apple-keyboard-option$$
+    RIGHT_ALT: $$mdi:apple-keyboard-option$$
     RSHIFT: $$mdi:apple-keyboard-shift$$
     RSHFT: $$mdi:apple-keyboard-shift$$
     RGUI: $$mdi:apple-keyboard-command$$
